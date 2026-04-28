@@ -15,24 +15,27 @@ class MovieService
 
     public function createMovie($data, $file = null)
     {
-        if ($file) {
-            $data['foto_sampul'] = $file->store('movie_covers', 'public');
-        }
-
+        $data = $this->handleUpload($file, $data);
         return $this->movieRepository->create($data);
     }
 
     public function updateMovie($id, $data, $file = null)
     {
-        if ($file) {
-            $data['foto_sampul'] = $file->store('movie_covers', 'public');
-        }
-
+        $data = $this->handleUpload($file, $data);
         return $this->movieRepository->update($id, $data);
     }
 
     public function deleteMovie($id)
     {
         return $this->movieRepository->delete($id);
+    }
+
+    private function handleUpload($file, $data)
+    {
+        if ($file) {
+            $data['foto_sampul'] = $file->store('movie_covers', 'public');
+        }
+
+        return $data;
     }
 }

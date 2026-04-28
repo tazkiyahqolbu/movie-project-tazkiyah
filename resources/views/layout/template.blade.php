@@ -7,18 +7,17 @@
     <link href="/bootstrap/bootstrap.min.css" rel="stylesheet">
   </head>
   <body>
-    @include('partials.navbar')
-      <div class="container my-2">
-        @yield('content')
-      </div>
-      <div class="container my-2">
-    @include('partials.alert')
-    @yield('content')
-</div>
 
-      <footer class="bg-success text-center text-white py-2">
+    @include('partials.navbar')
+
+    <div class="container my-2">
+        @include('partials.alert')
+        @yield('content')
+    </div>
+
+    <footer class="bg-success text-center text-white py-2">
         Copyright &copy; 2023 by Yori Adi Atma
-      </footer>
+    </footer>
 
     <script src="/bootstrap/bootstrap.bundle.min.js"></script>
   </body>
